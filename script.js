@@ -2,23 +2,27 @@
 const openBtn = document.getElementById("openBtn");
 const closeBtn = document.getElementById("closeBtn");
 const letter = document.getElementById("letter");
-const decorations = document.getElementById("hearts");
+const decor = document.getElementById("decor");
 
-// MEMBUKA SURAT
-openBtn.addEventListener("click", () => {
+// BUKA SURAT
+openBtn.addEventListener("click", function() {
+
     letter.classList.add("show");
     openBtn.style.display = "none";
 
     createConfetti();
 
-    letter.scrollIntoView({
-        behavior: "smooth",
-        block: "center"
-    });
+    setTimeout(function() {
+        letter.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+    }, 100);
 });
 
-// MENUTUP SURAT
-closeBtn.addEventListener("click", () => {
+// TUTUP SURAT
+closeBtn.addEventListener("click", function() {
+
     letter.classList.remove("show");
     openBtn.style.display = "inline-block";
 
@@ -28,46 +32,59 @@ closeBtn.addEventListener("click", () => {
     });
 });
 
-// BUNGA DAN DEKORASI MELAYANG
+// DEKORASI MELAYANG
 function createDecoration() {
+
     const item = document.createElement("div");
 
-    item.className = "heart";
+    item.className = "floating";
 
-    const symbols = ["🌸", "🌷", "✨", "🎀", "🌼"];
-
-    item.innerHTML = symbols[
-        Math.floor(Math.random() * symbols.length)
+    const symbols = [
+        "🌸",
+        "🌷",
+        "✨",
+        "🎀",
+        "🌼",
+        "⭐"
     ];
 
-    item.style.left = Math.random() * 100 + "vw";
+    item.textContent =
+        symbols[Math.floor(Math.random() * symbols.length)];
 
-    item.style.fontSize =
-        (15 + Math.random() * 20) + "px";
+    item.style.left = Math.random() * 100 + "vw";
+    item.style.fontSize = (15 + Math.random() * 20) + "px";
 
     const duration = 5 + Math.random() * 5;
 
     item.style.animationDuration = duration + "s";
 
-    decorations.appendChild(item);
+    decor.appendChild(item);
 
-    setTimeout(() => {
+    setTimeout(function() {
         item.remove();
     }, duration * 1000);
 }
 
 setInterval(createDecoration, 700);
 
-// CONFETTI ULANG TAHUN
+// CONFETTI
 function createConfetti() {
-    const symbols = ["🎉", "🎊", "✨", "🎀", "🌸", "⭐"];
+
+    const symbols = [
+        "🎉",
+        "🎊",
+        "✨",
+        "🎀",
+        "🌸",
+        "⭐"
+    ];
 
     for (let i = 0; i < 70; i++) {
+
         const item = document.createElement("div");
 
-        item.innerHTML = symbols[
-            Math.floor(Math.random() * symbols.length)
-        ];
+        item.textContent =
+            symbols[Math.floor(Math.random() * symbols.length)];
 
         item.style.position = "fixed";
         item.style.left = Math.random() * 100 + "vw";
@@ -97,7 +114,7 @@ function createConfetti() {
             }
         );
 
-        setTimeout(() => {
+        setTimeout(function() {
             item.remove();
         }, duration);
     }
