@@ -1,0 +1,252 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(
+        135deg,
+        #ffe6ef,
+        #ffd1e2,
+        #fff0f5
+    );
+    font-family: 'Quicksand', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+    overflow-x: hidden;
+}
+
+/* BACKGROUND */
+
+.hearts {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+/* CONTAINER */
+
+.container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 480px;
+    padding: 40px 25px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.85);
+    border: 2px solid white;
+    border-radius: 30px;
+    box-shadow: 0 15px 45px rgba(200, 90, 130, 0.18);
+    animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* CAKE */
+
+.cake {
+    font-size: 75px;
+    margin-bottom: 15px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+/* TITLE */
+
+.small-title {
+    color: #c76b91;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+h1 {
+    color: #d65d91;
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+}
+
+h2 {
+    color: #ed82aa;
+    font-size: 42px;
+    margin: 5px 0 15px;
+}
+
+.decoration {
+    font-size: 25px;
+    margin: 20px 0;
+}
+
+/* INTRO */
+
+.intro {
+    color: #9f6079;
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 25px;
+}
+
+/* BUTTON */
+
+button {
+    border: none;
+    padding: 14px 28px;
+    border-radius: 30px;
+    background: linear-gradient(
+        135deg,
+        #f49cbd,
+        #df679b
+    );
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(220, 100, 150, 0.25);
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(220, 100, 150, 0.3);
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+/* LETTER */
+
+.letter {
+    display: none;
+    margin-top: 25px;
+    padding: 25px 20px;
+    background: #fff2f7;
+    border: 2px dashed #edacc5;
+    border-radius: 22px;
+    text-align: left;
+}
+
+.letter.show {
+    display: block;
+    animation: letterOpen 0.8s ease;
+}
+
+@keyframes letterOpen {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.letter-content h2 {
+    text-align: center;
+    color: #d65d91;
+    font-size: 25px;
+    margin-bottom: 22px;
+}
+
+.letter-content p {
+    color: #88546c;
+    font-size: 13px;
+    line-height: 2;
+    margin-bottom: 16px;
+}
+
+.letter-content h3 {
+    text-align: center;
+    color: #d65d91;
+    font-size: 16px;
+    margin: 25px 0;
+}
+
+.signature {
+    text-align: right;
+    color: #d65d91 !important;
+    font-weight: 700;
+    margin-top: 25px;
+}
+
+#closeBtn {
+    display: block;
+    margin: 20px auto 0;
+}
+
+/* FLOATING DECORATION */
+
+.heart {
+    position: absolute;
+    bottom: -40px;
+    animation: floatUp linear forwards;
+    opacity: 0.8;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* FOOTER */
+
+.bottom-text {
+    margin-top: 30px;
+    color: #c47798;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+/* MOBILE */
+
+@media (max-width: 400px) {
+    .container {
+        padding: 30px 18px;
+    }
+
+    h1 {
+        font-size: 29px;
+    }
+
+    h2 {
+        font-size: 35px;
+    }
+
+    .letter {
+        padding: 20px 15px;
+    }
+}
